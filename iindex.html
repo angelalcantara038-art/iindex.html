@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>QuickCoffee SISE - Versión Final</title>
+    <!-- Framework de diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        :root {
+            --primary: #f37021;
+            --primary-dark: #d65a12;
+            --bg-app: #f8fafc;
+            /* Soporte para áreas seguras de iPhone y Android modernos */
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #000;
+            margin: 0;
+            /* Usa dvh para que en móvil nunca sobre ni falte espacio por las barras del navegador */
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            height: 100dvh;
+            background-color: var(--bg-app);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding-top: var(--safe-top);
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* Sistema de pantallas */
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-app);
+        }
+
+        .screen.active {
+            display: flex;
+            animation: screenIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px;
+        }
+
+        .scroll-area::-webkit-scrollbar { display: none; }
+
+        /* Componentes UI */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 50;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.01);
+            transition: transform 0.1s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .action-card:active {
+            transform: scale(0.96);
+            background-color: #fef2f2;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 18px;
+            font-weight: 700;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-main:active {
+            transform: scale(0.95);
+            background-color: var(--primary-dark);
+        }
+
+        /* Estilo para los botones del Tab Bar */
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            color: #94a3b8;
+            font-size: 24px;
+            transition: color 0.2s;
+        }
+
+        .tab-item.active {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        
+        <!-- PANTALLA INICIO -->
+        <div id="home-screen" class="screen active">
+            <header class="glass-header px-6 py-4 flex justify-between items-center sticky top-0">
+                <div>
+                    <span class="text-[10px] font-extrabold text-orange-500 uppercase tracking-widest">SISE Campus</span>
+                    <h1 class="text-2xl font-black text-slate-900 tracking-tight">QuickCoffee</h1>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400">AA</span>
+                </div>
+            </header>
+
+            <div class="scroll-area">
+                <!-- Wallet/Finanzas UI -->
+                <div class="bg-slate-900 rounded-[2.5rem] p-7 text-white mb-8 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl"></div>
+                    <p class="text-[10px] opacity-50 uppercase font-bold tracking-widest mb-1">Saldo para consumos</p>
+                    <p class="text-4xl font-black">S/ 25.00</p>
+                    <div class="mt-6 flex justify-between items-center">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-slate-400">Estudiante</span>
+                            <span class="text-xs font-bold text-orange-400 italic">Plan SISE Gold</span>
+                        </div>
+                        <button class="bg-white/10 hover:bg-white/20 px-5 py-2.5 rounded-2xl text-xs font-bold backdrop-blur-md transition-all">Recargar</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mb-5 px-1">
+                    <h2 class="text-lg font-extrabold text-slate-800">Menú Recomendado</h2>
+                    <span class="text-orange-500 text-xs font-bold">Ver Todo</span>
+                </div>
+
+                <!-- Grid de Productos -->
+                <div class="grid grid-cols-2 gap-4 pb-24">
+                    <!-- Producto 1 -->
+                    <div onclick="cartController.add('Café Americano', 4.50, '☕')" class="action-card flex flex-col items-center">
+                        <div class="w-full aspect-square bg-orange-50 rounded-3xl mb-4 flex items-center justify-center text-5xl">☕</div>
+                        <p class="text-sm font-bold text-slate-700">Americano</p>
+                        <p class="text-orange-600 font-black text-sm">S/ 4.50</p>
+                    </div>
+                    <!-- Producto 2 -->
+                    <div onclick="cartController.add('Sándwich Pollo', 5.50, '🥪')" class="action-card flex flex-col items-center">
+                        <div class="w-full aspect-square bg-blue-50 rounded-3xl mb-4 flex items-center justify-center text-5xl">🥪</div>
+                        <p class="text-sm font-bold text-slate-700">Sándwich</p>
+                        <p class="text-orange-600 font-black text-sm">S/ 5.50</p>
+                    </div>
+                    <!-- Producto 3 -->
+                    <div onclick="cartController.add('Empanada Mixta', 3.50, '🥟')" class="action-card flex flex-col items-center">
+                        <div class="w-full aspect-square bg-yellow-50 rounded-3xl mb-4 flex items-center justify-center text-5xl">🥟</div>
+                        <p class="text-sm font-bold text-slate-700">Empanada</p>
+                        <p class="text-orange-600 font-black text-sm">S/ 3.50</p>
+                    </div>
+                    <!-- Producto 4 -->
+                    <div onclick="cartController.add('Jugo Surtido', 5.00, '🥤')" class="action-card flex flex-col items-center">
+                        <div class="w-full aspect-square bg-red-50 rounded-3xl mb-4 flex items-center justify-center text-5xl">🥤</div>
+                        <p class="text-sm font-bold text-slate-700">Jugo Papaya</p>
+                        <p class="text-orange-600 font-black text-sm">S/ 5.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Bar Navegación -->
+            <div class="h-20 bg-white/90 backdrop-blur-xl border-t border-slate-100 flex items-center px-4 sticky bottom-0">
+                <button onclick="router.go('home-screen')" class="tab-item active">🏠</button>
+                <button onclick="router.go('cart-screen')" class="tab-item relative">
+                    🛒
+                    <span id="cart-count" class="absolute top-3 right-5 bg-orange-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white scale-0 transition-transform">0</span>
+                </button>
+                <button class="tab-item">👤</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA CARRITO -->
+        <div id="cart-screen" class="screen">
+            <header class="glass-header px-6 py-5 flex items-center gap-4">
+                <button onclick="router.go('home-screen')" class="w-10 h-10 flex items-center justify-center text-2xl font-light">✕</button>
+                <h1 class="text-xl font-black">Mi Orden</h1>
+            </header>
+            
+            <div id="cart-items-container" class="scroll-area space-y-4">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <div class="p-8 bg-white rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.05)] border-t border-slate-50">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-slate-400 font-bold text-xs uppercase tracking-widest">Total a pagar</span>
+                    <span id="total-price" class="text-3xl font-black text-slate-900 tracking-tighter">S/ 0.00</span>
+                </div>
+                <button onclick="router.go('success-screen')" class="w-full btn-main py-5 shadow-2xl shadow-orange-200">
+                    Pagar con Yape
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA ÉXITO -->
+        <div id="success-screen" class="screen bg-white items-center justify-center p-10 text-center">
+            <div class="w-24 h-24 bg-green-50 text-green-500 rounded-full flex items-center justify-center mb-8 text-5xl animate-bounce">✓</div>
+            <h2 class="text-3xl font-black text-slate-900 mb-2">¡Pedido Pagado!</h2>
+            <p class="text-slate-400 text-sm mb-12 px-4">Hemos descontado el monto de tu saldo SISE. Recoge tu orden ahora.</p>
+            
+            <div class="bg-slate-950 p-10 rounded-[3rem] w-full mb-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-orange-500/10 rounded-full"></div>
+                <p class="text-[10px] font-bold text-orange-400 uppercase tracking-[0.3em] mb-4 relative z-10">Ticket de Orden</p>
+                <p class="text-6xl font-mono font-black text-white tracking-widest relative z-10">#A072</p>
+            </div>
+
+            <button onclick="cartController.clear(); router.go('home-screen')" class="text-orange-600 font-extrabold text-xs uppercase tracking-widest border-b-2 border-orange-600 pb-1">Volver a la tienda</button>
+        </div>
+
+    </div>
+
+    <script>
+        // CONTROLADOR DE NAVEGACIÓN (ROUTER)
+        const router = {
+            go: (screenId) => {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                const target = document.getElementById(screenId);
+                target.classList.add('active');
+                
+                // Actualizar estilo de tabs
+                const tabs = document.querySelectorAll('.tab-item');
+                tabs.forEach(t => t.classList.remove('active'));
+                if(screenId === 'home-screen') tabs[0].classList.add('active');
+                if(screenId === 'cart-screen') {
+                    tabs[1].classList.add('active');
+                    cartController.render();
+                }
+            }
+        };
+
+        // CONTROLADOR DE CARRITO Y ESTADO
+        const cartController = {
+            items: [],
+            
+            add: (name, price, icon) => {
+                cartController.items.push({ name, price, icon });
+                cartController.updateBadge();
+            },
+
+            remove: (index) => {
+                cartController.items.splice(index, 1);
+                cartController.updateBadge();
+                cartController.render();
+            },
+
+            clear: () => {
+                cartController.items = [];
+                cartController.updateBadge();
+            },
+
+            updateBadge: () => {
+                const badge = document.getElementById('cart-count');
+                const count = cartController.items.length;
+                badge.innerText = count;
+                badge.style.transform = count > 0 ? 'scale(1)' : 'scale(0)';
+            },
+
+            render: () => {
+                const container = document.getElementById('cart-items-container');
+                const totalLabel = document.getElementById('total-price');
+                
+                if (cartController.items.length === 0) {
+                    container.innerHTML = `
+                        <div class="flex flex-col items-center justify-center py-20 opacity-20">
+                            <span class="text-8xl">🛒</span>
+                            <p class="font-black mt-4 uppercase text-xs tracking-widest">Carrito Vacío</p>
+                        </div>`;
+                    totalLabel.innerText = "S/ 0.00";
+                    return;
+                }
+
+                let html = '';
+                let total = 0;
+                cartController.items.forEach((item, idx) => {
+                    total += item.price;
+                    html += `
+                        <div class="bg-white p-5 rounded-3xl flex items-center justify-between shadow-sm border border-slate-50">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-3xl shadow-inner">${item.icon}</div>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm">${item.name}</p>
+                                    <p class="text-orange-500 font-black text-xs">S/ ${item.price.toFixed(2)}</p>
+                                </div>
+                            </div>
+                            <button onclick="cartController.remove(${idx})" class="w-10 h-10 flex items-center justify-center text-slate-300 text-sm">✕</button>
+                        </div>`;
+                });
+                container.innerHTML = html;
+                totalLabel.innerText = `S/ ${total.toFixed(2)}`;
+            }
+        };
+
+        // Bloquear scroll de rebote en Safari para dar sensación de App
+        document.addEventListener('touchmove', (e) => {
+            if (!e.target.closest('.scroll-area')) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
